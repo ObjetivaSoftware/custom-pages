@@ -1,225 +1,67 @@
-# Custom Error Pages - Gestor Imobiliária
+# Páginas de erro da Objetiva Software
 
-Páginas de erro personalizadas para Cloudflare Pages do **Gestor Imobiliária** - Software de gestão imobiliária completo há mais de 10 anos no mercado.
+Páginas de erro para a Cloudflare com a identidade visual da Objetiva Software. Cada página mostra o Ray ID e os demais dados que o suporte precisa para rastrear a ocorrência.
 
-## 📋 Conteúdo
+## Páginas
 
-Este repositório contém páginas de erro bonitas e profissionais para todos os principais códigos HTTP:
+| Grupo | Códigos |
+|---|---|
+| Configuração de DNS (Cloudflare) | 1000, 1001, 1002 |
+| Cliente | 403, 404 |
+| Servidor | 500, 502, 503, 504, 505 |
+| Origem (Cloudflare) | 520, 521, 522, 523, 524 |
 
-### Erros de Configuração Cloudflare (1xxx)
-- **1000.html** - Erro de DNS (DNS Error)
-- **1001.html** - Erro de Resolução DNS (DNS Resolution Error)
-- **1002.html** - Domínio Restrito (Restricted Domain)
+## Como editar
 
-### Erros do Cliente (4xx)
-- **403.html** - Acesso Negado (Forbidden)
-- **404.html** - Página Não Encontrada (Not Found)
+Os arquivos `*.html` da raiz são gerados. Edite em `src/` e rode, com Node.js e sem instalar nada:
 
-### Erros do Servidor (5xx)
-- **500.html** - Erro Interno do Servidor (Internal Server Error)
-- **502.html** - Gateway Indisponível (Bad Gateway)
-- **503.html** - Serviço Temporariamente Indisponível (Service Unavailable)
-- **504.html** - Tempo de Resposta Excedido (Gateway Timeout)
-- **505.html** - Versão HTTP Não Suportada (HTTP Version Not Supported)
-
-### Erros Específicos do Cloudflare (520-524)
-- **520.html** - Erro Desconhecido do Servidor (Unknown Error)
-- **521.html** - Servidor Recusou Conexão (Web Server Is Down)
-- **522.html** - Conexão Expirou (Connection Timed Out)
-- **523.html** - Servidor Inalcançável (Origin Is Unreachable)
-- **524.html** - Timeout Atingido (A Timeout Occurred)
-
-## ✨ Características
-
-- ✅ **Design Moderno e Profissional** - Interface limpa e agradável
-- ✅ **100% Responsivo** - Funciona perfeitamente em mobile, tablet e desktop
-- ✅ **Zero Dependências** - Apenas HTML, CSS e JavaScript puro
-- ✅ **Animações Suaves** - Transições e efeitos em CSS
-## 🎨 Identidade Visual
-
-Cada página possui um gradiente único para facilitar identificação:
-
-| Erro | Cores | Descrição |
-|------|-------|-----------|
-| **1000** | `#667eea → #764ba2` | Roxo/Violeta - Erro DNS |
-| **1001** | `#f093fb → #f5576c` | Rosa/Vermelho - Resolução DNS |
-| **1002** | `#fa709a → #fee140` | Rosa/Amarelo - Domínio restrito |
-| **403** | `#ff6b6b → #ee5a6f` | Vermelho - Acesso negado |
-Cada página possui um gradiente único para facilitar identificação:
-
-| Erro | Cores | Descrição |
-|------|-------|-----------|
-| **403** | `#ff6b6b → #ee5a6f` | Vermelho - Acesso negado |
-| **404** | `#6a11cb → #2575fc` | Azul/Roxo - Página não encontrada |
-| **500** | `#667eea → #764ba2` | Roxo/Violeta - Erro crítico do servidor |
-| **502** | `#f093fb → #f5576c` | Rosa/Vermelho - Problemas de gateway |
-| **503** | `#4facfe → #00f2fe` | Azul Claro - Serviço indisponível |
-| **504** | `#fa709a → #fee140` | Rosa/Amarelo - Timeout |
-| **505** | `#8e2de2 → #4a00e0` | Roxo Escuro - Versão HTTP |
-| **520** | `#ff9a56 → #ff6a88` | Laranja/Rosa - Cloudflare erro desconhecido |
-| **521** | `#fc5c7d → #6a82fb` | Rosa/Azul - Servidor offline |
-| **522** | `#f857a6 → #ff5858` | Rosa/Vermelho - Timeout de conexão |
-| **523** | `#ff6b95 → #ffa34d` | Rosa/Laranja - Servidor inalcançável |
-| **524** | `#fcb69f → #ff6b6b` | Pêssego/Vermelho - Timeout HTTP |
-
-## 🚀 Como Usar no Cloudflare Pages
-
-### Método 1: Deploy via Git (Recomendado)
-
-1. Faça fork ou clone este repositório
-2. Conecte ao Cloudflare Pages:
-   - Acesse [Cloudflare Dashboard](https://dash.cloudflare.com/)
-   - Vá em **Pages** > **Create a project**
-   - Conecte seu repositório Git
-   - Configure:
-     - **Build command:** (deixe vazio)
-     - **Build output directory:** `/`
-
-3. Deploy automático!
-
-### Método 2: Upload Manual
-
-1. Acesse Cloudflare Dashboard
-2. Vá em **Pages** > **Create a project** > **Upload assets**
-```
-custom-pages/
-├── 1000.html             # Cloudflare: Erro de DNS
-├── 1001.html             # Cloudflare: Erro de resolução DNS
-├── 1002.html             # Cloudflare: Domínio restrito
-├── 403.html              # Acesso negado
-```
-custom-pages/
-├── 403.html              # Acesso negado
-├── 404.html              # Página não encontrada
-├── 500.html              # Erro interno do servidor
-├── 502.html              # Gateway indisponível
-├── 503.html              # Serviço indisponível
-├── 504.html              # Timeout
-├── 505.html              # Versão HTTP não suportada
-├── 520.html              # Cloudflare: Erro desconhecido
-├── 521.html              # Cloudflare: Servidor recusou conexão
-├── 522.html              # Cloudflare: Conexão expirou
-├── 523.html              # Cloudflare: Servidor inalcançável
-├── 524.html              # Cloudflare: Timeout atingido
-├── _redirects            # Configuração de redirecionamentos
-├── _headers              # Cabeçalhos HTTP de segurança
-├── CLOUDFLARE_SETUP.md   # Guia detalhado de configuração
-├── LICENSE               # Licença do projeto
-└── README.md             # Este arquivo
-``` 502.html              # Gateway indisponível
-├── 503.html              # Serviço indisponível
-├── 504.html              # Timeout
-├── _redirects            # Configuração de redirecionamentos
-├── _headers              # Cabeçalhos HTTP de segurança
-├── CLOUDFLARE_SETUP.md   # Guia detalhado de configuração
-├── LICENSE               # Licença do projeto
-└── README.md             # Este arquivo
-```
-
-## 🔧 Configuração
-
-Acesse:
-- http://localhost:8000/1000.html
-- http://localhost:8000/1001.html
-- http://localhost:8000/1002.html
-- http://localhost:8000/403.html
-- Mapear códigos HTTP para páginas específicas
-- Definir cabeçalhos de segurança (CORS, XSS Protection, etc.)
-- Desabilitar cache para páginas de erro
-- Configurar Content-Type apropriado
-Acesse:
-- http://localhost:8000/403.html
-- http://localhost:8000/404.html
-- http://localhost:8000/500.html
-- http://localhost:8000/502.html
-- http://localhost:8000/503.html
-- http://localhost:8000/504.html
-- http://localhost:8000/505.html
-- http://localhost:8000/520.html
-- http://localhost:8000/521.html
-- http://localhost:8000/522.html
-- http://localhost:8000/523.html
-- http://localhost:8000/524.html
 ```bash
-# Python 3
-python -m http.server 8000
-
-# Node.js
-npx http-server -p 8000
-
-# PHP
-php -S localhost:8000
+node src/build.mjs
 ```
 
-Acesse:
-- http://localhost:8000/500.html
-- http://localhost:8000/502.html
-- http://localhost:8000/503.html
-- http://localhost:8000/504.html
+| Arquivo | Conteúdo |
+|---|---|
+| `src/pages.mjs` | Textos, dicas e botões de cada erro |
+| `src/style.css` | Visual |
+| `src/script.js` | Dados de rastreio, cópia e links de suporte |
+| `src/logo.svg` | Logo vetorial extraído do manual da marca |
+| `src/build.mjs` | Modelo HTML e geração |
 
-## 💡 Funcionalidades JavaScript
+Cada página é um único arquivo, com fontes, logo, CSS e JavaScript embutidos.
 
-Cada página inclui recursos opcionais (desativados por padrão):
+## Dados de rastreio
 
-- **Auto-reload** - Recarrega automaticamente após X segundos
-- **Status Check** - Verifica periodicamente se o servidor voltou
-- **Retry Counter** - Mostra contagem regressiva para próxima tentativa
-- **Error Logging** - Registra erros no console para debug
+| Dado | De onde vem |
+|---|---|
+| Ray ID, IP e país | Tokens `::RAY_ID::`, `::CLIENT_IP::` e `::GEO::`, preenchidos pela Cloudflare |
+| Código do erro e diagnóstico | Fixos em cada página |
+| Status recebido | Status HTTP informado pelo navegador, quando compatível |
+| Data e hora (local e UTC) | Relógio do visitante |
+| Endereço acessado e página anterior | Navegador, sem os parâmetros depois de `?`, que podem conter dados sensíveis |
+| Data center e protocolo | `/cdn-cgi/trace`, no próprio domínio |
+| Navegador | User-Agent |
 
-Para ativar, edite as variáveis no final de cada arquivo HTML.
+O botão "Copiar dados" e os links de e-mail e WhatsApp já levam tudo preenchido. Um dado indisponível não aparece, exceto o Ray ID, que vira "Não informado nesta resposta".
 
-## 📞 Informações de Contato
+## Publicação na Cloudflare
 
-As páginas incluem:
+1. Envie para a `main`. O GitHub Actions publica o repositório no GitHub Pages.
+2. No painel da Cloudflare, abra a página personalizada correspondente e informe o endereço publicado.
+3. Depois de qualquer alteração, use **Fetch custom page again**. A Cloudflare guarda uma cópia e não atualiza sozinha.
 
-- **Email:** suporte@objetivasoftware.com.br
-- **WhatsApp:** (54) 98431-1069
-- **Site:** https://gestorimobiliaria.com.br
-- **Horário:** Segunda a Sexta, 08h30-12h e 13h-17h30
+Limites da Cloudflare ([documentação](https://developers.cloudflare.com/rules/custom-errors/)):
 
-## 🔒 Segurança
+- **Error Pages** não se aplicam aos status 500, 501, 503 e 505. Para eles, use **Custom Error Rules**.
+- Há uma Error Page para toda a classe 5xx e outra para a 1xxx. Para ter uma página por código, use Custom Error Rules.
+- As Error Pages 5xx e 1xxx precisam dos tokens `::CLOUDFLARE_ERROR_500S_BOX::` e `::CLOUDFLARE_ERROR_1000S_BOX::`. Eles ficam em "Ver diagnóstico da Cloudflare".
+- O limite é de 1,5 MB por página. As atuais têm cerca de 120 KB, acima dos 10 KB das respostas *inline*: use *assets*.
 
-Cabeçalhos de segurança configurados no `_headers`:
+## Identidade visual
 
-- `X-Content-Type-Options: nosniff`
-- `X-Frame-Options: DENY`
-- `X-XSS-Protection: 1; mode=block`
-- `Referrer-Policy: strict-origin-when-cross-origin`
-- `Permissions-Policy` restritivas
+- Cores: Dodger Blue `#0496ff`, branco, `#1c1c49` no painel de rastreio e `#ff5251` no ponto da falha.
+- Títulos: o manual pede **Mazzard Bold**, que não está no repositório. As páginas usam **Poppins Bold** no lugar.
+- Textos: Roboto.
 
-## 📱 Responsividade
+## Licença
 
-Breakpoints otimizados:
-
-- **Desktop:** > 768px (layout padrão)
-- **Mobile:** ≤ 768px (layout adaptado, botões em coluna)
-
-## 🎯 Sobre o Gestor Imobiliária
-
-O **Gestor Imobiliária** é um software completo para:
-
-- Corretores e Imobiliárias
-- Administradoras de Condomínios
-- Gestão de Vendas e Locações
-- CRM Integrado
-- Site Otimizado para Imóveis
-
-Com mais de **10 anos no mercado**, atendendo empresas em todo o Brasil.
-
-🌐 **Site:** https://gestorimobiliaria.com.br
-
-## 📄 Licença
-
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
-
-## 🤝 Suporte
-
-Precisa de ajuda?
-
-- 📧 Email: suporte@objetivasoftware.com.br
-- 💬 WhatsApp: (54) 98431-1069
-- 🌐 Website: https://gestorimobiliaria.com.br
-
----
-
-Desenvolvido com ❤️ para o **Gestor Imobiliária** | Objetiva Software © 2026
+MIT. Veja [LICENSE](LICENSE).
